@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumitech Systems — Redesign</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* VOICE: a studio's case presentation to a client — calm, precise, confident.
+   IDEA: an architect's drawing set — numbered sheets, each one answering a question.
+   PICTURE: the real proposed site, live, in a browser and a phone, side by side.
+   COLOUR and TYPE: aluminium grey ground, black ink, one blue for every "act now" — Space Grotesk + Inter.
+   LAYOUT: sheets stacked top to bottom; each sheet = short why on the left, the work itself full width below. */
+:root{color-scheme:light dark;--bg:light-dark(#E9EAEC,#141517);--paper:light-dark(#fff,#1E2023);--ink:light-dark(#111,#F1F1F1);--mute:light-dark(#4A4D52,#B5B8BD);--line:light-dark(#CFD1D5,#33363A);--blue:#1D4ED8;--blue-ink:light-dark(#1D4ED8,#8FB0FF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--blue-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
+.lab{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:66ch;margin:16px 0 0}
+p{max-width:70ch}
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.14em;font-size:14px;color:var(--ink);text-decoration:none;flex:none}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:999px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--paper)}
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(40px,6vw,76px);max-width:14ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.stage{position:relative;margin-top:clamp(32px,5vw,56px);padding-bottom:40px}
+.browser{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px}
+.scaler{position:relative;overflow:hidden}
+.scaler iframe{border:0;position:absolute;top:0;left:0;transform-origin:0 0;background:#fff}
+.phone{width:min(260px,34%);position:absolute;right:max(2vw,8px);bottom:0;border:10px solid #111;border-radius:36px;overflow:hidden;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.cell{background:var(--paper);border:1px solid var(--line);padding:20px 22px;border-radius:10px}
+.cell.act{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.cell p{margin:6px 0 0;font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:32px}
+.steps a{background:var(--paper);padding:20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.steps a:hover{background:var(--bg)}
+.steps h3{font-size:20px}
+.steps small{font-size:13px;color:var(--mute);line-height:1.5}
+.sec h2{font-size:clamp(32px,4vw,48px);max-width:22ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px}
+.fact strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.2;margin-bottom:6px}
+.fact span{font-size:14px;color:var(--mute)}
+.sheet{margin-top:28px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.sheet header b{font-weight:600}
+.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sheet .scaler.full{overflow:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
+.tab{font:500 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proto{margin-top:16px}
+.mob{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;margin-top:24px}
+.mob .phone{position:static;width:min(390px,100%);flex:none;border-width:12px;border-radius:44px}
+.mob ul{flex:1 1 300px;margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+details.more{margin-top:28px}
+details.more summary{cursor:pointer;font:600 16px Inter,sans-serif;min-height:44px;display:flex;align-items:center}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+footer{padding:48px 0 64px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){.phone{display:none}.mob .phone{display:block}.brand img{height:22px}}
+</style>
+<style>
+.brand img{height:28px;width:auto;display:block}.lg-w{display:none!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-d{display:none!important}:root:not([data-theme=light]) .lg-w{display:block!important}}
+:root[data-theme=dark] .lg-d{display:none!important}:root[data-theme=dark] .lg-w{display:block!important}
+.chg{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.chg div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 20px;border-top:1px solid var(--line);align-items:baseline}
+.chg div:first-child{border-top:0;font-size:13px;font-weight:600;color:var(--mute)}
+.chg b{font-family:'Space Grotesk',sans-serif;font-size:18px}
+.chg .old{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent)}
+.chg .new{font-weight:500}
+@media(max-width:700px){.chg div{grid-template-columns:1fr;gap:4px}.chg div:first-child{display:none}.chg .old::before{content:"Today: ";text-decoration:none}.chg .new::before{content:"New: ";color:var(--mute);font-weight:400}}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap">
+<a class="brand" href="#top" aria-label="Alumitech Systems"><img class="lg-d" src="logo-dark.png" alt="Alumitech Systems"><img class="lg-w" src="logo-white.png" alt="Alumitech Systems"></a>
+<div class="scroll"><a href="#changes">What changes</a><a href="#final">Desktop</a><a href="#mobile">Mobile</a><a href="#next">Next steps</a><a href="board.html" style="background:var(--ink);color:var(--bg);font-weight:600">All screens ↗</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p class="lab">Website redesign proposal · November 2026</p>
+<h1>Your new website, a first look.</h1>
+<p class="lead">Five clear product families, real projects, and a quote one click away — on a computer and on a phone. Click through it below; we'll go through your feedback together.</p>
+<div class="meta"><span><b>For</b> Liz, Alumitech Systems</span><span><b>Prepared by</b> Julio Varvounis Kierulff</span></div>
+<div class="stage">
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span>Proposed homepage — live preview</span></div><div class="scaler" data-src="Home.html" data-w="1440" data-h="900"></div></div>
+<div class="phone"><div class="scaler" data-src="MHome.html" data-w="390" data-h="844"></div></div>
+</div>
+</div></header>
+
+<section class="band sec" id="changes"><div class="wrap">
+<h2>What changes</h2>
+<div class="chg">
+<div><span></span><span>Today</span><span>New site</span></div>
+<div><b>Google</b><span class="old">The site tells Google not to list it</span><span class="new">Listed, with one clear page per solution</span></div>
+<div><b>Projects</b><span class="old">4 names, no story</span><span class="new">Up front, with photos and what was built</span></div>
+<div><b>Products</b><span class="old">10 overlapping pages</span><span class="new">5 clear families, each linked to real projects</span></div>
+<div><b>Contact</b><span class="old">Email link goes to a wrong address; two street addresses</span><span class="new">One complete quote form, one address, call in one tap</span></div>
+<div><b>Mobile</b><span class="old">Phone number can't be tapped</span><span class="new">Call and Request a quote always at the bottom</span></div>
+</div>
+</div></section>
+
+<section class="band sec" id="final"><div class="wrap">
+<h2>Click through the site</h2>
+<p class="lead">Photos are demo images for now; they will be replaced by Alumitech's own project photos. Anything in [brackets] needs your confirmation.</p>
+<p style="margin:18px 0 0"><a href="board.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none">See every screen at once — zoom &amp; move like in Figma</a></p>
+<div class="tabs" role="group" aria-label="Desktop pages" id="dtabs"></div>
+<div class="browser proto"><div class="bar"><i></i><i></i><i></i><span id="durl">alumitechsystems.com</span></div><div class="scaler" id="dview" data-w="1440" data-h="860"></div></div>
+</div></section>
+
+<section class="band sec" id="mobile"><div class="wrap">
+<h2>On a phone</h2>
+<div class="tabs" role="group" aria-label="Mobile screens" id="mtabs"></div>
+<div class="mob">
+<div class="phone"><div class="scaler" id="mview" data-w="390" data-h="844"></div></div>
+<ul>
+<li><b>Call and Request a quote</b> stay at the bottom of every screen.</li>
+<li><b>Simple menu</b> behind one button.</li>
+<li><b>The quote form adapts:</b> owners add photos of their space, professionals upload drawings.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band sec" id="next"><div class="wrap">
+<h2>Next steps</h2>
+<div class="next">
+<div class="cell"><p class="lab">This week</p><p>Quick fixes on the current site: Google listing, contact email, address.</p></div>
+<div class="cell"><p class="lab">After your feedback</p><p>We build the approved design.</p></div>
+<div class="cell act"><p class="lab">What we'll need from you</p><p>Project photos, the correct address, and the list of products you sell today.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Alumitech Systems — website redesign proposal · Prepared by Julio Varvounis Kierulff · November 2026</div></footer>
+
+<script>
+{
+const D=[['Home','Home'],['Solutions','Products'],['Facades','Facades family'],['SmartiaM7','Product page'],['WhyUs','Why Us'],['Projects','Projects'],['ProjectStGeorge','Project page'],['About','About Us'],['Contact','Contact & quote'],['Thanks','Thank you']];
+const M=[['MHome','Home'],['MMenu','Menu'],['MProduct','Product page'],['MProjects','Projects'],['MProject','Project page'],['MContact','Quote form']];
+
+function fit(box){
+  const f=box.querySelector('iframe');if(!f)return;
+  const w=+box.dataset.w,fixedH=+box.dataset.h||0;
+  if(box.classList.contains('full')){f.style.transform='none';box.style.height=(fixedH||f._h||900)+'px';f.style.width=w+'px';return}
+  const s=Math.min(1,box.clientWidth/w);
+  f.style.width=w+'px';f.style.transform='scale('+s+')';
+  const h=fixedH||f._h||900;f.style.height=h+'px';box.style.height=Math.ceil(h*s)+'px';
+}
+function mount(box,src){
+  let f=box.querySelector('iframe');
+  if(!f){f=document.createElement('iframe');f.title='Preview';f.setAttribute('loading','lazy');box.appendChild(f);
+    f.addEventListener('load',()=>{
+      try{const d=f.contentDocument;if(!box.dataset.h){f._h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)}
+        if(box._onnav)box._onnav(f.contentWindow.location.pathname)}catch(e){}
+      fit(box)})}
+  f.src=src;fit(box);
+}
+const boxes=[...document.querySelectorAll('.scaler[data-src]')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!e.target.querySelector('iframe')){mount(e.target,e.target.dataset.src)}})},{rootMargin:'600px'});
+boxes.forEach(b=>{b.style.height='400px';io.observe(b)});
+
+document.querySelectorAll('details.more').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.querySelectorAll('.scaler').forEach(fit)}));
+document.querySelectorAll('[data-full]').forEach(btn=>btn.addEventListener('click',()=>{
+  const box=btn.closest('.sheet').querySelector('.scaler');const on=box.classList.toggle('full');
+  btn.textContent=on?'Fit to screen':'Full size';btn.setAttribute('aria-pressed',on);fit(box)}));
+
+function viewer(list,tabsEl,box,urlEl){
+  const btns=list.map(([f,l])=>{const b=document.createElement('button');b.className='tab';b.textContent=l;b.dataset.f=f;b.setAttribute('aria-pressed','false');tabsEl.appendChild(b);return b});
+  function mark(f){btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));if(urlEl){const l=list.find(x=>x[0]===f);urlEl.textContent='alumitechsystems.com'+(f==='Home'?'':'/'+(l?l[1]:f).toLowerCase().replace(/[^a-z]+/g,'-'))}}
+  box._onnav=p=>{const m=p.match(/([A-Za-z0-9]+)\.html$/);if(m)mark(m[1])};
+  btns.forEach(b=>b.addEventListener('click',()=>{mount(box,''+b.dataset.f+'.html');mark(b.dataset.f)}));
+  mount(box,''+list[0][0]+'.html');mark(list[0][0]);
+}
+viewer(D,document.getElementById('dtabs'),document.getElementById('dview'),document.getElementById('durl'));
+viewer(M,document.getElementById('mtabs'),document.getElementById('mview'),null);
+
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>document.querySelectorAll('.scaler').forEach(fit),100)});
+}
+</script>
+</body>
+</html>

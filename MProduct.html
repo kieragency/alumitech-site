@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile — Product page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111}
+.h{font-family:'Space Grotesk',sans-serif;font-weight:600}
+.eb{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#525252;margin:0}
+.ph{position:relative;background:#3A3E44}
+.cap{position:absolute;left:10px;bottom:8px;font-size:10px;color:#E5E5E5}
+.spec{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E5E5E3;font-size:14px}
+.spec span:first-child{color:#525252}
+.acc{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;background:#fff;border:0;border-bottom:1px solid #D4D4D4;font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:#111;padding:0;cursor:pointer;text-align:left}
+.dl{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 14px;border:1px solid #D4D4D4;text-decoration:none;color:#111;font-size:14px;margin-top:8px}
+
+.phimg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.phshade{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(10,14,20,.05) 30%,rgba(10,14,20,.62))}
+.ph>*:not(.phimg):not(.phshade){position:relative}
+.ph .cap{display:none}
+section.ph .phshade{background:linear-gradient(180deg,rgba(10,14,20,.30) 0%,rgba(10,14,20,.55) 45%,rgba(10,14,20,.80) 100%)}
+</style>
+</head>
+<body>
+<div style="width:390px;background:#fff;font-family:Inter,sans-serif;color:#111;display:flex;flex-direction:column">
+<header style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #E5E5E3">
+<a href="MHome.html" aria-label="Alumitech Systems, home" style="display:inline-flex;align-items:center;min-height:44px"><img src="logo-dark.png" alt="Alumitech Systems" style="height:26px;width:auto;display:block"></a>
+<a href="MMenu.html" aria-label="Open menu" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#111" stroke-width="2"></path></svg></a>
+</header>
+<div style="padding:12px 20px;font-size:13px;color:#525252">Products / Facades / Smartia M7</div>
+<div class="ph" style="height:220px;background:#3A3E44"><img class="phimg" src="img-curtainwall.jpg" alt="Glass curtain wall facade (demo photo)" loading="lazy"><span class="cap">Photo 1 of 4 — swipe</span></div>
+<section style="padding:20px 16px;display:flex;flex-direction:column;gap:12px">
+<p class="eb">Facades · Curtain wall system</p>
+<h1 class="h" style="margin:0;font-size:28px;line-height:1">Smartia M7</h1>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#404040">[TWO-LINE DESCRIPTION — TO CONFIRM]</p>
+<a href="MContact.html" style="min-height:52px;background:#1D4ED8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;margin-top:6px">Quote for Smartia M7</a>
+</section>
+
+<section style="padding:8px 20px 24px;display:flex;flex-direction:column">
+<details open><summary class="acc">Specifications <span>+</span></summary>
+<div>
+<div class="spec"><span>Supplier</span><span>[TO CONFIRM]</span></div>
+<div class="spec"><span>Thermal</span><span>[TO CONFIRM]</span></div>
+<div class="spec"><span>Acoustic</span><span>[TO CONFIRM]</span></div>
+<div class="spec"><span>Water &amp; air</span><span>[TO CONFIRM]</span></div>
+<div class="spec"><span>Finishes</span><span>[TO CONFIRM]</span></div>
+</div>
+</details>
+<details><summary class="acc">Downloads <span>+</span></summary>
+<div style="padding-bottom:8px">
+<a href="MContact.html" class="dl"><span>Technical sheet (PDF)</span><span>↓</span></a>
+<a href="MContact.html" class="dl"><span>CAD details (DWG)</span><span>↓</span></a>
+<span style="font-size:12px;color:#525252;display:block;margin-top:6px">[IF AVAILABLE]</span>
+</div>
+</details>
+</section>
+
+<section style="background:#F5F5F3;padding:24px 16px;display:flex;flex-direction:column;gap:12px">
+<p class="eb">Installed at</p>
+<a href="MProjects.html" style="display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#111"><div class="ph" style="height:200px;background:#4A4E55"><img class="phimg" src="img-windows.jpg" alt="Room with a large window (demo photo)" loading="lazy"><span class="cap">Photo</span></div><span class="h" style="font-size:16px">[Project — TO CONFIRM]</span></a>
+</section>
+
+<section style="padding:24px 16px 120px;display:flex;flex-direction:column;gap:4px">
+<p class="eb" style="margin-bottom:8px">Other facade systems</p>
+<a href="MProduct.html" class="dl">J Bond M7000 <span>→</span></a>
+<a href="MProduct.html" class="dl">Woodalux <span>→</span></a>
+</section>
+
+<div style="position:sticky;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #D4D4D4;margin-top:auto">
+<a href="tel:+12128283355" style="min-height:48px;border:1.5px solid #111;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none">Call</a>
+<a href="MContact.html" style="min-height:48px;background:#1D4ED8;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none">Request a quote</a>
+</div>
+</div>
+
+</body>
+</html>

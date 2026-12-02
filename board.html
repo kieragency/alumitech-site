@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumitech — All screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* VOICE: a designer's review board — quiet chrome, the work does the talking.
+   IDEA: a Figma-style canvas: every screen of the site laid out at once, pan and zoom freely.
+   PICTURE: the 9 desktop pages and 6 mobile screens themselves, full length, side by side.
+   COLOUR and TYPE: aluminium grey dotted ground, black ink, blue only for the active control — Space Grotesk + Inter.
+   LAYOUT: fixed toolbar on top; the whole rest of the screen is the canvas. */
+:root{color-scheme:light dark;--bg:light-dark(#E4E5E8,#17181A);--dot:light-dark(#C5C7CC,#2E3034);--bar:light-dark(#fff,#1F2124);--ink:light-dark(#111,#F1F1F1);--mute:light-dark(#4A4D52,#B5B8BD);--line:light-dark(#D3D5D9,#34373B);--blue:#1D4ED8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+.tb{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+.tb a.back{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px}
+.tb a.back:hover{background:var(--bg)}
+.tb img{height:22px;width:auto;display:block}
+.lg-w{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-d{display:none}:root:not([data-theme=light]) .lg-w{display:block}}
+:root[data-theme=dark] .lg-d{display:none}:root[data-theme=dark] .lg-w{display:block}
+.grp{display:flex;gap:4px;align-items:center}
+.sp{flex:1}
+button{font:500 14px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bar);color:var(--ink);cursor:pointer}
+button:hover{background:var(--bg)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bar);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#zl{min-width:60px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute)}
+#vp{position:fixed;inset:0;top:var(--tbh,61px);overflow:hidden;touch-action:none;cursor:grab;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px)}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;top:0;left:0;transform-origin:0 0;padding:240px;display:flex;flex-direction:column;align-items:flex-start;gap:420px;will-change:transform}
+#world.anim{transition:transform .35s ease}
+@media(prefers-reduced-motion:reduce){#world.anim{transition:none}}
+.row{display:flex;flex-direction:column;gap:80px}
+.rowt{font:600 140px/1 'Space Grotesk',sans-serif;color:var(--ink);margin:0;white-space:nowrap}
+.rowt span{color:var(--mute);font-weight:500}
+.frames{display:flex;align-items:flex-start;gap:180px}
+.mob .frames{gap:140px}
+.fr{display:flex;flex-direction:column;gap:28px;flex:none}
+.fr h3{font:600 52px/1.1 'Space Grotesk',sans-serif;margin:0;color:var(--ink);white-space:nowrap;cursor:zoom-in}
+.fr .scr{position:relative;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08);overflow:hidden}
+.mob .fr .scr{border-radius:48px;border:14px solid #111}
+.fr iframe{border:0;display:block;pointer-events:none}
+@media(max-width:700px){.hint{display:none}.tb .lab{display:none}}
+</style>
+</head>
+<body>
+<div class="tb" id="tb">
+<a class="back" href="index.html">← Overview</a>
+<img class="lg-d" src="logo-dark.png" alt="Alumitech Systems"><img class="lg-w" src="logo-white.png" alt="">
+<span class="hint">Drag to move · Pinch, Ctrl + scroll or mouse wheel to zoom · Double-click a screen to focus</span>
+<span class="sp"></span>
+<div class="grp" role="group" aria-label="View">
+<button data-go="all" aria-pressed="true">All</button><button data-go="desk" aria-pressed="false">Desktop</button><button data-go="mob" aria-pressed="false">Mobile</button>
+</div>
+<div class="grp" role="group" aria-label="Zoom">
+<button id="zo" aria-label="Zoom out">−</button><span id="zl">100%</span><button id="zi" aria-label="Zoom in">+</button>
+</div>
+</div>
+
+<div id="vp" aria-label="Canvas of all screens">
+<div id="world">
+<section class="row desk" id="desk">
+<h2 class="rowt">Desktop <span>· 10 pages</span></h2>
+<div class="frames">
+<div class="fr"><h3>Home</h3><div class="scr"><iframe title="Home" src="Home.html" width="1440" height="4417"></iframe></div></div>
+<div class="fr"><h3>Products</h3><div class="scr"><iframe title="Products" src="Solutions.html" width="1440" height="3241"></iframe></div></div>
+<div class="fr"><h3>Product family — Facades</h3><div class="scr"><iframe title="Facades" src="Facades.html" width="1440" height="2730"></iframe></div></div>
+<div class="fr"><h3>Product page — Smartia M7</h3><div class="scr"><iframe title="Smartia M7" src="SmartiaM7.html" width="1440" height="1892"></iframe></div></div>
+<div class="fr"><h3>Why Us</h3><div class="scr"><iframe title="Why Us" src="WhyUs.html" width="1440" height="2903"></iframe></div></div>
+<div class="fr"><h3>Projects</h3><div class="scr"><iframe title="Projects" src="Projects.html" width="1440" height="2134"></iframe></div></div>
+<div class="fr"><h3>Project page — St. George Church</h3><div class="scr"><iframe title="St. George Church" src="ProjectStGeorge.html" width="1440" height="3781"></iframe></div></div>
+<div class="fr"><h3>About Us</h3><div class="scr"><iframe title="About Us" src="About.html" width="1440" height="2742"></iframe></div></div>
+<div class="fr"><h3>Contact &amp; quote</h3><div class="scr"><iframe title="Contact" src="Contact.html" width="1440" height="1496"></iframe></div></div>
+<div class="fr"><h3>Thank you</h3><div class="scr"><iframe title="Thank you" src="Thanks.html" width="1440" height="1253"></iframe></div></div>
+</div>
+</section>
+<section class="row mob" id="mob">
+<h2 class="rowt">Mobile <span>· 6 screens</span></h2>
+<div class="frames">
+<div class="fr"><h3>Home</h3><div class="scr"><iframe title="Mobile home" src="MHome.html" width="390" height="2926"></iframe></div></div>
+<div class="fr"><h3>Menu</h3><div class="scr"><iframe title="Mobile menu" src="MMenu.html" width="390" height="844"></iframe></div></div>
+<div class="fr"><h3>Product page</h3><div class="scr"><iframe title="Mobile product" src="MProduct.html" width="390" height="1550"></iframe></div></div>
+<div class="fr"><h3>Projects</h3><div class="scr"><iframe title="Mobile projects" src="MProjects.html" width="390" height="1782"></iframe></div></div>
+<div class="fr"><h3>Project page</h3><div class="scr"><iframe title="Mobile project" src="MProject.html" width="390" height="2112"></iframe></div></div>
+<div class="fr"><h3>Quote form</h3><div class="scr"><iframe title="Mobile quote" src="MContact.html" width="390" height="1498"></iframe></div></div>
+</div>
+</section>
+</div>
+</div>
+
+<script>
+{
+const vp=document.getElementById('vp'),world=document.getElementById('world'),zl=document.getElementById('zl'),tb=document.getElementById('tb');
+let x=0,y=0,s=1;
+const MIN=0.02,MAX=2;
+function apply(){
+  world.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+  zl.textContent=Math.round(s*100)+'%';
+  const g=Math.max(8,24*s*4);vp.style.backgroundSize=g+'px '+g+'px';vp.style.backgroundPosition=x+'px '+y+'px';
+}
+function anim(){world.classList.add('anim');clearTimeout(anim.t);anim.t=setTimeout(()=>world.classList.remove('anim'),380)}
+function zoomAt(f,cx,cy){const n=Math.min(MAX,Math.max(MIN,s*f));x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;apply()}
+function rectOf(el){if(el===world)return{l:0,t:0,w:world.offsetWidth,h:world.offsetHeight};let l=0,t=0,e=el;while(e&&e!==world){l+=e.offsetLeft;t+=e.offsetTop;e=e.offsetParent}return{l,t,w:el.offsetWidth,h:el.offsetHeight}}
+function fit(r,pad,topAlign){
+  const W=vp.clientWidth,H=vp.clientHeight;pad=pad||40;
+  s=Math.min(MAX,(W-2*pad)/r.w,topAlign?Infinity:(H-2*pad)/r.h);
+  x=(W-r.w*s)/2-r.l*s;y=topAlign?pad-r.t*s:(H-r.h*s)/2-r.t*s;anim();apply();
+}
+const views={all:()=>fit(rectOf(world),24),desk:()=>fit(rectOf(document.getElementById('desk')),24),mob:()=>fit(rectOf(document.getElementById('mob')),24)};
+const vbtn=[...document.querySelectorAll('[data-go]')];
+function go(k){vbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===k));views[k]()}
+vbtn.forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function clearView(){vbtn.forEach(b=>b.setAttribute('aria-pressed','false'))}
+document.getElementById('zi').addEventListener('click',()=>{anim();zoomAt(1.4,vp.clientWidth/2,vp.clientHeight/2);clearView()});
+document.getElementById('zo').addEventListener('click',()=>{anim();zoomAt(1/1.4,vp.clientWidth/2,vp.clientHeight/2);clearView()});
+
+vp.addEventListener('wheel',e=>{
+  e.preventDefault();const v=vp.getBoundingClientRect(),cx=e.clientX-v.left,cy=e.clientY-v.top;
+  const dy=e.deltaMode===1?e.deltaY*16:e.deltaY,dx=e.deltaMode===1?e.deltaX*16:e.deltaX;
+  const trackpadPan=!e.ctrlKey&&!e.metaKey&&(dx!==0||(e.deltaMode===0&&Math.abs(dy)<40&&!Number.isInteger(dy)));
+  if(trackpadPan){x-=dx;y-=dy;apply()}else{zoomAt(Math.exp(-dy*(e.ctrlKey?0.01:0.0015)),cx,cy)}
+  clearView();
+},{passive:false});
+
+const pts=new Map();let last=null;
+vp.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.classList.add('drag');last=null});
+window.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+  if(pts.size===1){x+=e.clientX-p.x;y+=e.clientY-p.y;apply();clearView()}
+  else if(pts.size===2){
+    const [a,b]=[...pts.entries()].map(([id,q])=>id===e.pointerId?{x:e.clientX,y:e.clientY}:q);
+    const d=Math.hypot(a.x-b.x,a.y-b.y),v=vp.getBoundingClientRect(),cx=(a.x+b.x)/2-v.left,cy=(a.y+b.y)/2-v.top;
+    if(last){zoomAt(d/last.d,cx,cy);x+=cx-last.cx;y+=cy-last.cy;apply()}
+    last={d,cx,cy};clearView();
+  }
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+function up(e){pts.delete(e.pointerId);last=null;if(!pts.size)vp.classList.remove('drag')}
+window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+
+document.querySelectorAll('.fr').forEach(fr=>{
+  const focus=()=>{const scr=fr.querySelector('.scr');fit(rectOf(scr),32,true);clearView()};
+  fr.addEventListener('dblclick',focus);fr.querySelector('h3').addEventListener('click',focus);
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('button,a'))return;
+  if(e.key==='+'||e.key==='='){anim();zoomAt(1.4,vp.clientWidth/2,vp.clientHeight/2)}
+  else if(e.key==='-'){anim();zoomAt(1/1.4,vp.clientWidth/2,vp.clientHeight/2)}
+  else if(e.key==='0'){go('all')}
+  else if(e.key.startsWith('Arrow')){const k=80;x+=e.key==='ArrowLeft'?k:e.key==='ArrowRight'?-k:0;y+=e.key==='ArrowUp'?k:e.key==='ArrowDown'?-k:0;apply()}
+});
+
+function sizeTb(){document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px')}
+sizeTb();
+let rt;window.addEventListener('resize',()=>{sizeTb();clearTimeout(rt);rt=setTimeout(()=>{const p=vbtn.find(b=>b.getAttribute('aria-pressed')==='true');if(p)views[p.dataset.go]()},120)});
+requestAnimationFrame(()=>{views.all();world.classList.remove('anim')});
+}
+</script>
+</body>
+</html>
